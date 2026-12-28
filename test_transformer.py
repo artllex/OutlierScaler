@@ -20,3 +20,12 @@ def test_skip_and_holdout():
     out = m.transform(test)
     assert out.key.equals(test.key) and out.x.abs().max() < 50
     assert test.x.max() == 50
+
+
+def test_fit_returns_fitted_estimator():
+    from scaler import OutlierScaler
+
+    X = pd.DataFrame({"x": np.random.default_rng(3).normal(size=300)})
+    model = OutlierScaler(distr_list=["norm"], verbose=False)
+    assert model.fit(X) is model
+    assert model.fitted_columns["x"]["distribution"] == "norm"

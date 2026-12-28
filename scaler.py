@@ -756,6 +756,7 @@ class OutlierScaler(BaseEstimator, TransformerMixin):
             ]
             for job in jobs:
                 job.result()
+        return self
 
     def _restore_integer_types(self, cleaned_data: pd.DataFrame) -> pd.DataFrame:
         """
